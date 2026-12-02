@@ -43,5 +43,20 @@ namespace davIT.Tests
             var request = new FakeHttpRequest(variables);
             Assert.False(request.Contains("remote_addr"));
         }
+
+        [Fact]
+        public void Contains_NullOrWhitespaceVariableName_ReturnsFalse()
+        {
+            var variables = new NameValueCollection
+            {
+                ["REMOTE_ADDR"] = "127.0.0.1",
+                ["SERVER_NAME"] = "localhost"
+            };
+            var request = new FakeHttpRequest(variables);
+
+            Assert.False(request.Contains(null));
+            Assert.False(request.Contains(string.Empty));
+            Assert.False(request.Contains("   "));
+        }
     }
 }
