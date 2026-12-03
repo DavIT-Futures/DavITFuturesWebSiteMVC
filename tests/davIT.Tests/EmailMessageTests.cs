@@ -34,5 +34,17 @@ namespace davIT.Tests
             Assert.Equal("Hello", message.Message);
             Assert.Equal("+48000000000", message.PhoneNumber);
         }
+
+        [Fact]
+        public void Send_WithNullNonEmailOrEmptyMessage_IsNoOp()
+        {
+            var emptyPayload = new EmailMessage("client@example.com", string.Empty, "+48123456789", null);
+            var nullMessagePayload = new EmailMessage("client@example.com", null, "+48123456789", null);
+
+            EmailMessage.Send(null);
+            EmailMessage.Send("not-an-email-message");
+            EmailMessage.Send(emptyPayload);
+            EmailMessage.Send(nullMessagePayload);
+        }
     }
 }
