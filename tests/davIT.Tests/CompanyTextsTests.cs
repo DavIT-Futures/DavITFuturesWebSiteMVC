@@ -14,5 +14,16 @@ namespace davIT.Tests
             Assert.Equal("DavIT Futures - Contact", CompanyTexts.GetContactName());
             Assert.Equal("mailto:" + CompanyTexts.ContactEmailValue, CompanyTexts.ContactEmailHref);
         }
+
+        [Fact]
+        public void NavigationAndFooterConstants_MatchExpectedRoutesAndBrandSuffix()
+        {
+            Assert.Equal("Home", CompanyTexts.Controller);
+            Assert.Equal("Index", CompanyTexts.IndexAction);
+            Assert.Equal("Futures", CompanyTexts.FuturesAction);
+            Assert.Equal("About", CompanyTexts.AboutAction);
+            Assert.Equal("Contact", CompanyTexts.ContactAction);
+            Assert.EndsWith(" - " + CompanyTexts.NameConst, CompanyTexts.Footer);
+        }
     }
 }
