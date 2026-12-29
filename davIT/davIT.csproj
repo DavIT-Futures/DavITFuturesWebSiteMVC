@@ -103,6 +103,7 @@
     <Compile Include="Models\CompanyTexts.cs" />
     <Compile Include="Models\EmailMessage.cs" />
     <Compile Include="Models\ExtensionMethods.cs" />
+    <Compile Include="Models\ICompanyPageMetadataProvider.cs" />
     <Compile Include="Models\IContactEmailSender.cs" />
     <Compile Include="Models\IVisitorIpResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
